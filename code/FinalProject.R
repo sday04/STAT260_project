@@ -647,6 +647,9 @@ rFout<-randomForest(vaccine~state + sex + race + age + region + season, data=d,
                     ntree=600, importance=TRUE)
 rFout$importance 
 
+#plotting importance factors
+varImpPlot(rFout, main="Variable Importance from random forest model")
+
 #tree
 d$vaccine<-as.factor(d$vaccine)
 d$sex<-as.factor(d$sex)
