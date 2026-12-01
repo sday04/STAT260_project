@@ -640,10 +640,13 @@ d %>%
 #random forest 
 set.seed(1)
 
+#making year variable
+d <- d %>% mutate(year = year(date))
+
 d <- d %>%
   mutate(across(where(is.character), as.factor))
 
-rFout<-randomForest(vaccine~state + sex + race + age + region + season, data=d,
+rFout<-randomForest(vaccine~state + sex + race + age + region + season + year, data=d,
                     ntree=600, importance=TRUE)
 rFout$importance 
 
