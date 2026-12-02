@@ -273,9 +273,9 @@ d %>%
   mutate(date = as.Date(date)) %>%
   group_by(month = floor_date(date, "month")) %>%
   summarise(
-    Vaccinated = mean(vaccine == "yes", na.rm = TRUE),
-    `Non-Vaccinated` = mean(vaccine == "no", na.rm = TRUE),
-    `Don't know/Refused` = mean(vaccine == "DK/R", na.rm = TRUE),
+    Vaccinated = mean(vaccine == "yes"),
+    `Non-Vaccinated` = mean(vaccine == "no"),
+    `Don't know/Refused` = mean(vaccine == "DK/R"),
     .groups = "drop"
   ) %>%
   ggplot(aes(month)) +
@@ -297,7 +297,7 @@ d %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey month",
-       y = "Percent of survey respondents\n within the past 12 months",
+       y = "Proportion of respondents within the past 12 months",
        color = "Response",
        title = "U.S. flu vaccination rates 2018–2024")
 
@@ -313,7 +313,7 @@ d %>%	mutate(date = as.Date(date)) %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey month",
-       y = "Percent of survey respondents\n within the past 12 months",
+       y = "Proportion of survey respondents within the past 12 months",
        color = "Sex",
        title = "Flu vaccination rates by sex 2018-2024")
 
@@ -348,10 +348,9 @@ d %>%	mutate(date = as.Date(date)) %>%
        title = "Flu DK/R/M rates by sex 2018-2024")
 
 #Vaccination rate by race
-#Vaccinated
+#Vaccinated by month
 d %>%	mutate(date = as.Date(date),
-             race = ifelse(race %in% c("American Indian/Alaskan Native", "Multiracial", "Pacific Islander", "Other"),"Other", race)) %>%
-  filter(race != "DK/R/M") %>%
+             race = ifelse(race %in% c("American Indian/Alaskan Native", "Multiracial", "Pacific Islander", "Other", "DK/R/M"),"Other", race)) %>%
   group_by(race, month = floor_date(date, "month")) %>%
   summarise(rate = mean(vaccine == "yes")) %>%
   ggplot(aes(month, rate, color = race)) +
@@ -360,14 +359,13 @@ d %>%	mutate(date = as.Date(date),
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey month",
-       y = "Percent of survey respondents\n  within the past 12 months",
+       y = "Proportion of survey respondents  within the past 12 months",
        color = "Race",
        title = "Flu vaccination rates by race 2018-2024")
 
-#Non-vaccinated
+#Non-vaccinated by month
 d %>%	mutate(date = as.Date(date),
-             race = ifelse(race %in% c("American Indian/Alaskan Native", "Multiracial", "Pacific Islander", "Other"),"Other", race)) %>%
-  filter(race != "DK/R/M") %>%
+             race = ifelse(race %in% c("American Indian/Alaskan Native", "Multiracial", "Pacific Islander", "Other", "DK/R/M"),"Other", race)) %>%
   group_by(race, month = floor_date(date, "month")) %>%
   summarise(rate = mean(vaccine == "no")) %>%
   ggplot(aes(month, rate, color = race)) +
@@ -376,14 +374,13 @@ d %>%	mutate(date = as.Date(date),
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey month",
-       y = "Percent of survey respondents\n within the past 12 months",
+       y = "Proportion of survey respondents within the past 12 months",
        color = "Race",
        title = "Flu non-vaccination rates by race 2018-2024")
 
-#DK/R/M
+#DK/R/M by month
 d %>%	mutate(date = as.Date(date),
-             race = ifelse(race %in% c("American Indian/Alaskan Native", "Multiracial", "Pacific Islander", "Other"),"Other", race)) %>%
-  filter(race != "DK/R/M") %>%
+             race = ifelse(race %in% c("American Indian/Alaskan Native", "Multiracial", "Pacific Islander", "Other", "DK/R/M"),"Other", race)) %>%
   group_by(race, month = floor_date(date, "month")) %>%
   summarise(rate = mean(vaccine == "DK/R/M")) %>%
   ggplot(aes(month, rate, color = race)) +
@@ -392,14 +389,13 @@ d %>%	mutate(date = as.Date(date),
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey month",
-       y = "Percent of survey respondents\n within the past 12 months",
+       y = "Proportion of survey respondents within the past 12 months",
        color = "Race",
        title = "Flu DK/R/M rates by race 2018-2024")
 
-#By year
+#Vaccinated by year
 d %>%	mutate(date = as.Date(date),
              race = ifelse(race %in% c("American Indian/Alaskan Native", "Multiracial", "Pacific Islander", "Other", "DK/R/M"),"Other", race)) %>%
-  filter(race != "DK/R/M") %>%
   group_by(race, year = floor_date(date, "year")) %>%
   summarise(rate = mean(vaccine == "yes")) %>%
   ggplot(aes(year, rate, color = race)) +
@@ -408,158 +404,163 @@ d %>%	mutate(date = as.Date(date),
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey year",
-       y = "Percent of survey respondents\n within the past 12 months",
+       y = "Proportion of survey respondents within the past 12 months",
        color = "Race",
        title = "Flu vaccination rates by race 2018-2024")
 
 # Vaccination rate by age
-#Vaccinated
+#Vaccinated by month
 d %>% 
   mutate(date = as.Date(date)) %>%
-  filter(age != "DK/R/M") %>%
   group_by(age, month = floor_date(date, "month")) %>%
-  summarise(rate = mean(vaccine == "yes", na.rm = TRUE)) %>% 
+  summarise(rate = mean(vaccine == "yes")) %>% 
   ggplot(aes(x = month, y = rate, color = age)) +
   geom_point() +
   geom_xspline(shape=-1)+
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x= "Age group",
-       y= "Percent of survey respondents\n within the past 12 months",
+       y= "Proportion of survey respondents within the past 12 months",
        color = "Age",
        title = "Flu vaccination rates by age 2018-2024")
 
-#Non-vaccinated
+#Non-vaccinated by month
 d %>% 
   mutate(date = as.Date(date)) %>%
-  filter(age != "DK/R/M") %>%
   group_by(age, month = floor_date(date, "month")) %>%
-  summarise(rate = mean(vaccine == "no", na.rm = TRUE)) %>% 
+  summarise(rate = mean(vaccine == "no")) %>% 
   ggplot(aes(x = month, y = rate, color = age)) +
   geom_point() +
   geom_xspline(shape=-1)+
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x= "Age group",
-       y= "Percent of survey respondents\n within the past 12 months",
+       y= "Proportion of survey respondents within the past 12 months",
        color = "Age",
        title = "Flu non-vaccination rates by age 2018-2024")
 
-#DK/R/M
+#DK/R/M by month
 d %>% 
   mutate(date = as.Date(date)) %>%
-  filter(age != "DK/R/M") %>%
   group_by(age, month = floor_date(date, "month")) %>%
-  summarise(rate = mean(vaccine == "DK/R/M", na.rm = TRUE)) %>% 
+  summarise(rate = mean(vaccine == "DK/R/M")) %>% 
   ggplot(aes(x = month, y = rate, color = age)) +
   geom_point() +
   geom_xspline(shape=-1)+
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x= "Age group",
-       y= "Percent of survey respondents\n within the past 12 months",
+       y= "Proportion of survey respondents within the past 12 months",
        color = "Age",
        title = "Flu DK/R/M rates by age 2018-2024")
 
+#Vaccinated by year
+d %>% 
+  mutate(date = as.Date(date)) %>%
+  group_by(age, year = floor_date(date, "year")) %>%
+  summarise(rate = mean(vaccine == "yes")) %>% 
+  ggplot(aes(x = year, y = rate, color = age)) +
+  geom_point() +
+  geom_xspline(shape=-1)+
+  scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(x= "Age group",
+       y= "Proportion of survey respondents within the past 12 months",
+       color = "Age",
+       title = "Flu vaccination rates by age 2018-2024")
+
 #Age barplot
 d %>% 
-  filter(age != "DK/R/M") %>%
   group_by(age) %>% 
-  summarise(rate=mean(vaccine == "yes", na.rm = TRUE)) %>% 
+  summarise(rate=mean(vaccine == "yes")) %>% 
   ggplot(aes(x=age,y=rate)) +
   geom_col() +
   ylim(c(0,1))+
   labs(x = "Age Group",
-       y = "Percent of survey respondents",
+       y = "Proportion of survey respondents",
        title = "Flu vaccination rates by age 2018-2024")
 
 #Vaccination rate by region
-#Vaccinated
+#Vaccinated by month
 d %>% 
   mutate(date = as.Date(date)) %>%
-  filter(region != "DK/R/M") %>%
   group_by(region, month = floor_date(date, "month")) %>%
-  summarise(rate = mean(vaccine == "yes", na.rm = TRUE)) %>% 
+  summarise(rate = mean(vaccine == "yes")) %>% 
   ggplot(aes(x = month, y = rate, color = region)) +
   geom_point() +
   geom_xspline(shape=-1)+
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey Month",
-       y = "Percent of survey respondents\n within the past 12 months",
+       y = "Proportion of survey respondents within the past 12 months",
        color = "Region of the U.S.",
        title = "Flu vaccination rates by region 2018-2024")
 
-#Non-vaccinated
+#Non-vaccinated by month
 d %>% 
   mutate(date = as.Date(date)) %>%
-  filter(region != "DK/R/M") %>%
   group_by(region, month = floor_date(date, "month")) %>%
-  summarise(rate = mean(vaccine == "no", na.rm = TRUE)) %>% 
+  summarise(rate = mean(vaccine == "no")) %>% 
   ggplot(aes(x = month, y = rate, color = region)) +
   geom_point() +
   geom_xspline(shape=-1)+
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey Month",
-       y = "Percent of survey respondents\n within the past 12 months",
+       y = "Proportion of survey respondents within the past 12 months",
        color = "Region of the U.S.",
        title = "Flu non-vaccination rates by region 2018-2024")
 
-#DK/R/M
+#DK/R/M by month
 d %>% 
   mutate(date = as.Date(date)) %>%
-  filter(region != "DK/R/M") %>%
   group_by(region, month = floor_date(date, "month")) %>%
-  summarise(rate = mean(vaccine == "DK/R/M", na.rm = TRUE)) %>% 
+  summarise(rate = mean(vaccine == "DK/R/M")) %>% 
   ggplot(aes(x = month, y = rate, color = region)) +
   geom_point() +
   geom_xspline(shape=-1)+
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey Month",
-       y = "Percent of survey respondents\n within the past 12 months",
+       y = "Proportion of survey respondents within the past 12 months",
        color = "Region of the U.S.",
        title = "Flu DK/R/M rates by region 2018-2024")
 
-#By year
+#Vaccinated by year
 d %>% 
   mutate(date = as.Date(date)) %>%
-  filter(region != "DK/R/M") %>%
   group_by(region, year = floor_date(date, "year")) %>%
-  summarise(rate = mean(vaccine == "yes", na.rm = TRUE)) %>% 
+  summarise(rate = mean(vaccine == "yes")) %>% 
   ggplot(aes(x = year, y = rate, color = region)) +
   geom_point() +
   geom_xspline(shape=-0.4)+
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey year",
-       y = "Percent of survey respondents\n within the past 12 months",
+       y = "Proportion of survey respondents within the past 12 months",
        color = "Region of the U.S.",
        title = "Flu vaccination rates by region 2018-2024")
 
 #Region barplot
 d %>% 
-  filter(region != "DK/R/M") %>%
   group_by(region) %>% 
-  summarise(rate=mean(vaccine == "yes", na.rm = TRUE)) %>% 
+  summarise(rate=mean(vaccine == "yes")) %>% 
   ggplot(aes(x=reorder(region,rate),y=rate)) +
   geom_col() +
   ylim(c(0,1))+
   labs(x = "Region",
-       y = "Percent of survey respondents",
+       y = "Proportion of survey respondents vaccinated",
        title = "Flu vaccination rates by region 2018-2024")
 
 #State and region barplot
 d %>% 
-  filter(region != "DK/R/M") %>%
   group_by(state, region) %>% 
-  summarise(rate=mean(vaccine == "yes", na.rm = TRUE)) %>% 
+  summarise(rate=mean(vaccine == "yes")) %>% 
   ggplot(aes(x=reorder(state,rate),y=rate, fill=region)) +
   geom_col() +
   ylim(c(0,1)) +
   labs(x = "State",
-       y = "Percent of survey respondents",
+       y = "Proportion of survey respondents vaccinated",
        title = "Flu vaccination rates by region 2018-2024",
        fill = "Region") +
   guides(x = guide_axis(angle = 45))
@@ -568,20 +569,21 @@ d %>%
 #Season barplot
 d %>% 
   group_by(season) %>% 
-  summarise(rate=mean(vaccine == "no", na.rm = TRUE)) %>% 
+  summarise(rate=mean(vaccine == "no")) %>% 
   ggplot(aes(x=season,y=rate)) +
   geom_col() +
   ylim(c(0,1))+
   labs(x = "Survey Season",
-       y = "Percent of survey respondents",
+       y = "Proportion of survey respondents vaccinated",
        title = "Flu vaccination rates by season 2018-2024")
 
 # Exploring Interactions: Age and Sex
 view(d)
 
+#barplot
 d %>% 
   group_by(sex, age) %>% 
-  summarise(rate = mean(vaccine == "yes", na.rm = TRUE)) %>% 
+  summarise(rate = mean(vaccine == "yes")) %>% 
   ggplot(aes(x = age, y = rate, fill = sex)) +
   geom_col(position = "dodge") +
   ylim(c(0,1)) +
@@ -590,12 +592,14 @@ d %>%
   ) +
   labs(
     x = "Age of Respondent",
-    y = "% survey respondents vaccinated \nwithin the last 12 months",
+    y = "Proportion of survey respondents vaccinated in the last 12 months",
     title = "Flu vaccination rates 2018-2024 by age and sex"
   )
+
+#line chart (with "DK/R/M" sex category)
 d %>% 
   group_by(sex, age) %>% 
-  summarise(rate = mean(vaccine == "yes", na.rm = TRUE)) %>% 
+  summarise(rate = mean(vaccine == "yes")) %>% 
   ggplot(aes(age, rate, color = sex, group = sex)) +
   geom_line()+
   geom_point() +
@@ -605,7 +609,24 @@ d %>%
   ) +
   labs(
     x = "Age of Respondent",
-    y = "% survey respondents vaccinated \nwithin the last 12 months",
+    y = "Proportion of surey respondents vaccinated in the last 12 months",
+    title = "Flu vaccination rates 2018-2024 by age and sex"
+  )
+
+#line chart (without "DK/R/M" sex category)
+d %>% 
+  group_by(sex, age) %>% 
+  summarise(rate = mean(vaccine == "yes")) %>% 
+  ggplot(aes(age, rate, color = sex, group = sex)) +
+  geom_line()+
+  geom_point() +
+  ylim(c(0,1)) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1)
+  ) +
+  labs(
+    x = "Age of Respondent",
+    y = "Proportion of surey respondents vaccinated in the last 12 months",
     title = "Flu vaccination rates 2018-2024 by age and sex"
   )
 
@@ -613,11 +634,12 @@ d %>%
 # Exploring Interactions: Age and Race
 view(d)
 
+#line chart
 d %>% 
   mutate(date = as.Date(date),
-         race = ifelse(race %in% c("American Indian/Alaskan Native", "Multiracial", "Pacific Islander", "Other"),"Other", race)) %>% 
+         race = ifelse(race %in% c("American Indian/Alaskan Native", "Multiracial", "Pacific Islander", "Other", "DK/R/M"),"Other", race)) %>% 
   group_by(race, age) %>% 
-  summarise(rate = mean(vaccine == "yes", na.rm = TRUE)) %>% 
+  summarise(rate = mean(vaccine == "yes")) %>% 
   ggplot(aes(age, rate, color = race, group = race)) +
   geom_line()+
   geom_point() +
@@ -627,7 +649,7 @@ d %>%
   ) +
   labs(
     x = "Age of Respondent",
-    y = "% survey respondents vaccinated \nwithin the last 12 months",
+    y = "Proportion of survey respondents vaccinated in the last 12 months",
     title = "Flu vaccination rates 2018-2024 by age and race"
   )
 
