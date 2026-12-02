@@ -651,6 +651,7 @@ d %>%
   labs(
     x = "Age of Respondent",
     y = "Proportion of survey respondents vaccinated in the last 12 months",
+	color = "Race",
     title = "Flu vaccination rates 2018-2024 by age and race"
   )
 
