@@ -302,7 +302,7 @@ d %>%
        title = "U.S. flu vaccination rates 2018–2024")
 
 #Vaccination rate by sex
-#Vaccinated
+#Vaccinated by month
 d %>%	mutate(date = as.Date(date)) %>%
   filter(sex != "DK/R/M") %>%
   group_by(sex, month = floor_date(date, "month")) %>%
@@ -317,7 +317,7 @@ d %>%	mutate(date = as.Date(date)) %>%
        color = "Sex",
        title = "Flu vaccination rates by sex 2018-2024")
 
-#Non-vaccinated
+#Non-vaccinated by month
 d %>%	mutate(date = as.Date(date)) %>%
   filter(sex != "DK/R/M") %>%
   group_by(sex, month = floor_date(date, "month")) %>%
@@ -332,7 +332,7 @@ d %>%	mutate(date = as.Date(date)) %>%
        color = "Sex",
        title = "Flu vaccination rates by sex 2018-2024")
 
-#DK/R/M
+#DK/R/M by month
 d %>%	mutate(date = as.Date(date)) %>%
   filter(sex != "DK/R/M") %>%
   group_by(sex, month = floor_date(date, "month")) %>%
