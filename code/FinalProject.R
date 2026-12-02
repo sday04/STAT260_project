@@ -571,7 +571,7 @@ d %>%
   group_by(season) %>% 
   summarise(rate=mean(vaccine == "no")) %>% 
   ggplot(aes(x=season,y=rate)) +
-  geom_col() +
+  geom_col(fill = "#139afb") +
   ylim(c(0,1))+
   labs(x = "Survey Season",
        y = "Proportion of survey respondents vaccinated",
