@@ -273,9 +273,9 @@ d %>%
   mutate(date = as.Date(date)) %>%
   group_by(month = floor_date(date, "month")) %>%
   summarise(
-    Vaccinated = mean(vaccine == "yes"),
-    `Non-Vaccinated` = mean(vaccine == "no"),
-    `Don't know/Refused` = mean(vaccine == "DK/R"),
+    Vaccinated = mean(vaccine == "yes", na.rm = TRUE),
+    `Non-Vaccinated` = mean(vaccine == "no", na.rm = TRUE),
+    `Don't know/Refused` = mean(vaccine == "DK/R", na.rm = TRUE),
     .groups = "drop"
   ) %>%
   ggplot(aes(month)) +
@@ -287,9 +287,9 @@ d %>%
   geom_xspline(aes(y = `Don't know/Refused`, color = "Don't know/Refused"), shape = -1) +
   scale_color_manual(
     values = c(
-      "Vaccinated" = "green3",
-      "Non-Vaccinated" = "red",
-      "Don't know/Refused" = "blue"),
+      "Vaccinated" = "#02bb38",
+      "Non-Vaccinated" = "#f8766d",
+      "Don't know/Refused" = "#629dff"),
     breaks = c(
       "Vaccinated",
       "Non-Vaccinated",
