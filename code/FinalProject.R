@@ -616,6 +616,7 @@ d %>%
 #line chart (without "DK/R/M" sex category)
 d %>% 
   group_by(sex, age) %>% 
+  filter(sex != "DK/R/M") %>%
   summarise(rate = mean(vaccine == "yes")) %>% 
   ggplot(aes(age, rate, color = sex, group = sex)) +
   geom_line()+
@@ -627,9 +628,9 @@ d %>%
   labs(
     x = "Age of Respondent",
     y = "Proportion of surey respondents vaccinated in the last 12 months",
+    color = "Sex",
     title = "Flu vaccination rates 2018-2024 by age and sex"
   )
-
 
 # Exploring Interactions: Age and Race
 view(d)
