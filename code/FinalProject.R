@@ -299,7 +299,7 @@ d %>%
   labs(x = "Survey month",
        y = "Proportion of respondents in the past 12 months",
        color = "Response",
-       title = "U.S. flu vaccination rates 2018–2024")
+       title = "Figure 2: U.S. adult flu vaccination rates 2018–2024")
 
 #Vaccination rate by sex
 #Vaccinated by month
@@ -467,7 +467,7 @@ d %>%
   labs(x= "Age group",
        y= "Proportion of survey respondents vaccinated in the past 12 months",
        color = "Age",
-       title = "Flu vaccination rates by age 2018-2024")
+       title = "Figure 3: U.S. adult flu vaccination rates by age 2018-2024")
 
 #Age barplot
 d %>% 
