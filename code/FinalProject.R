@@ -301,7 +301,7 @@ d %>%
        color = "Response",
        title = "U.S. flu vaccination rates 2018–2024")
 
-#Vaccinate rate by sex
+#Vaccination rate by sex
 #Vaccinated
 d %>%	mutate(date = as.Date(date)) %>%
   filter(sex != "DK/R/M") %>%
