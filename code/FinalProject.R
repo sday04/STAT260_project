@@ -297,7 +297,7 @@ d %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey month",
-       y = "Proportion of respondents within the past 12 months",
+       y = "Proportion of respondents in the past 12 months",
        color = "Response",
        title = "U.S. flu vaccination rates 2018–2024")
 
@@ -313,7 +313,7 @@ d %>%	mutate(date = as.Date(date)) %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey month",
-       y = "Proportion of survey respondents within the past 12 months",
+       y = "Proportion of survey respondents vaccinated in the past 12 months",
        color = "Sex",
        title = "Flu vaccination rates by sex 2018-2024")
 
@@ -328,7 +328,7 @@ d %>%	mutate(date = as.Date(date)) %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey month",
-       y = "Percent of survey respondents\n within the past 12 months",
+       y = "Proportion of survey respondents not vaccinated in the past 12 months",
        color = "Sex",
        title = "Flu vaccination rates by sex 2018-2024")
 
@@ -343,7 +343,7 @@ d %>%	mutate(date = as.Date(date)) %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey month",
-       y = "Percent of survey respondents\n within the past 12 months",
+       y = "Proportion of survey respondents with unknown vaccine status in the past 12 months",
        color = "Sex",
        title = "Flu DK/R/M rates by sex 2018-2024")
 
@@ -359,7 +359,7 @@ d %>%	mutate(date = as.Date(date),
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey month",
-       y = "Proportion of survey respondents  within the past 12 months",
+       y = "Proportion of survey respondents vaccinated in the past 12 months",
        color = "Race",
        title = "Flu vaccination rates by race 2018-2024")
 
@@ -374,7 +374,7 @@ d %>%	mutate(date = as.Date(date),
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey month",
-       y = "Proportion of survey respondents within the past 12 months",
+       y = "Proportion of survey respondents not vaccinated in the past 12 months",
        color = "Race",
        title = "Flu non-vaccination rates by race 2018-2024")
 
@@ -389,7 +389,7 @@ d %>%	mutate(date = as.Date(date),
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey month",
-       y = "Proportion of survey respondents within the past 12 months",
+       y = "Proportion of survey respondents with unknown vaccine status in the past 12 months",
        color = "Race",
        title = "Flu DK/R/M rates by race 2018-2024")
 
@@ -404,7 +404,7 @@ d %>%	mutate(date = as.Date(date),
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey year",
-       y = "Proportion of survey respondents within the past 12 months",
+       y = "Proportion of survey respondents vaccinated in the past 12 months",
        color = "Race",
        title = "Flu vaccination rates by race 2018-2024")
 
@@ -420,7 +420,7 @@ d %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x= "Age group",
-       y= "Proportion of survey respondents within the past 12 months",
+       y= "Proportion of survey respondents vaccinated in the past 12 months",
        color = "Age",
        title = "Flu vaccination rates by age 2018-2024")
 
@@ -435,7 +435,7 @@ d %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x= "Age group",
-       y= "Proportion of survey respondents within the past 12 months",
+       y= "Proportion of survey respondents not vaccinated in the past 12 months",
        color = "Age",
        title = "Flu non-vaccination rates by age 2018-2024")
 
@@ -450,7 +450,7 @@ d %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x= "Age group",
-       y= "Proportion of survey respondents within the past 12 months",
+       y= "Proportion of survey respondents with unknown vaccine status in the past 12 months",
        color = "Age",
        title = "Flu DK/R/M rates by age 2018-2024")
 
@@ -465,7 +465,7 @@ d %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x= "Age group",
-       y= "Proportion of survey respondents within the past 12 months",
+       y= "Proportion of survey respondents vaccinated in the past 12 months",
        color = "Age",
        title = "Flu vaccination rates by age 2018-2024")
 
@@ -477,7 +477,7 @@ d %>%
   geom_col() +
   ylim(c(0,1))+
   labs(x = "Age Group",
-       y = "Proportion of survey respondents",
+       y = "Proportion of survey respondents vaccinated",
        title = "Flu vaccination rates by age 2018-2024")
 
 #Vaccination rate by region
@@ -492,7 +492,7 @@ d %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey Month",
-       y = "Proportion of survey respondents within the past 12 months",
+       y = "Proportion of survey respondents vaccinated in the past 12 months",
        color = "Region of the U.S.",
        title = "Flu vaccination rates by region 2018-2024")
 
@@ -507,7 +507,7 @@ d %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey Month",
-       y = "Proportion of survey respondents within the past 12 months",
+       y = "Proportion of survey respondents not vaccinated in the past 12 months",
        color = "Region of the U.S.",
        title = "Flu non-vaccination rates by region 2018-2024")
 
@@ -522,7 +522,7 @@ d %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey Month",
-       y = "Proportion of survey respondents within the past 12 months",
+       y = "Proportion of survey respondents with unknown vaccine status in the past 12 months",
        color = "Region of the U.S.",
        title = "Flu DK/R/M rates by region 2018-2024")
 
@@ -537,7 +537,7 @@ d %>%
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "Survey year",
-       y = "Proportion of survey respondents within the past 12 months",
+       y = "Proportion of survey respondents vaccinated in the past 12 months",
        color = "Region of the U.S.",
        title = "Flu vaccination rates by region 2018-2024")
 
