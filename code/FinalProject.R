@@ -273,9 +273,9 @@ d %>%
   mutate(date = as.Date(date)) %>%
   group_by(month = floor_date(date, "month")) %>%
   summarise(
-    Vaccinated = mean(vaccine == "yes", na.rm = TRUE),
-    `Non-Vaccinated` = mean(vaccine == "no", na.rm = TRUE),
-    `Don't know/Refused` = mean(vaccine == "DK/R", na.rm = TRUE),
+    Vaccinated = mean(vaccine == "yes"),
+    `Non-Vaccinated` = mean(vaccine == "no"),
+    `Don't know/Refused` = mean(vaccine == "DK/R"),
     .groups = "drop"
   ) %>%
   ggplot(aes(month)) +
@@ -462,6 +462,25 @@ d %>%
   ggplot(aes(x = year, y = rate, color = age)) +
   geom_point() +
   geom_xspline(shape=-1)+
+  scale_color_manual(
+    breaks = c("80+", "75-79", "70-74", "65-69", "60-64", "55-59", "50-54",
+               "45-49", "40-44", "35-39", "30-34", "25-29", "18-24", "DK/R/M"),
+    values = c(
+    "18-24" = "#8B0F00",
+    "25-29" = "#951D10",
+    "30-34" = "#9E2B20",
+    "35-39" = "#A83931",
+    "40-44" = "#B24741",
+    "45-49" = "#BB5551",
+    "50-54" = "#C56361",
+    "55-59" = "#CF7071",
+    "60-64" = "#D87E81",
+    "65-69" = "#E28C92",
+    "70-74" = "#EC9AA2",
+    "75-79" = "#F5A8B2",
+    "80+"   = "#FFB6C2",
+    "DK/R/M" = "grey30"
+  )) +
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x= "Age group",
@@ -564,6 +583,20 @@ d %>%
        title = "Flu vaccination rates by region 2018-2024",
        fill = "Region") +
   guides(x = guide_axis(angle = 45))
+
+#Vaccination rate by month
+#Month barplot
+d %>% 
+  mutate(date = as.Date(date)) %>%
+  group_by(month = month(date, label = TRUE)) %>% 
+  summarise(rate = mean(vaccine == "yes")) %>% 
+  ggplot(aes(x = month, y = rate)) +
+  geom_col(fill = "steelblue") +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(
+    x = "Survey Month",
+    y = "Proportion of respondents vaccinated",
+    title = "Flu vaccination rates by month (2018–2024)")
 
 #Vaccination rate by season
 #Season barplot
