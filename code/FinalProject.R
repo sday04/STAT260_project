@@ -720,8 +720,12 @@ d$date<-as.factor(d$date)
 d$season<-as.factor(d$season)
 d$state<-as.factor(d$state)
 
-#tree with all predictors 
-tree<-ctree(vaccine~sex+age+race+state+region+season, data=d, control = ctree_control(maxdepth = 3))
+#making year variable
+d <- d %>% mutate(year = year(date))
+d$year<-as.factor(d$year)
+
+#tree
+tree<-ctree(vaccine~sex+age+race+state+region+season+year, data=d, control=ctree_control(maxdepth=3))
 #saving as pdf
 pdf("tree_allpredictors.pdf", width=20, height=12)
 plot(tree, inner_panel=node_inner(tree, pval=FALSE, id=FALSE), terminal_panel=node_barplot(tree, id=FALSE))
